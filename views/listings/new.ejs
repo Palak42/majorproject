@@ -1,0 +1,114 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row">
+  <div class="col-lg-9 col-md-11 col-12 mx-auto mt-4 mb-5">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">Become a host</span>
+        <h1>Create a new stay</h1>
+      </div>
+      <a href="/listings" class="btn btn-outline-dark rounded-pill px-3">Cancel</a>
+    </div>
+    <div class="listing-form-card">
+    <form
+      method="POST"
+      action="/listings"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          name="listing[title]"
+          placeholder="Add a Catchy Title"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Title looks good!</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          name="listing[description]"
+          class="form-control"
+          required
+        ></textarea>
+        <div class="invalid-feedback">Please enter a short description</div>
+      </div>
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload Listing Image</label>
+        <input
+          name="listing[image]"
+          type="file"
+          class="form-control"
+          required
+        />
+      </div>
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input
+            name="listing[price]"
+            placeholder="1200"
+            type="number"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Price should be valid</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input
+            name="listing[country]"
+            placeholder="India"
+            type="text"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Country name should be valid</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          name="listing[location]"
+          placeholder="Jaipur, Rajasthan"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Location should be valid</div>
+      </div>
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select id="category" name="listing[category]" class="form-control">
+          <option value="">Choose a category</option>
+          <option value="Beach">Beach</option>
+          <option value="Mountain">Mountain</option>
+          <option value="City">City</option>
+          <option value="Countryside">Countryside</option>
+          <option value="Desert">Desert</option>
+          <option value="Forest">Forest</option>
+          <option value="Castle">Castle</option>
+          <option value="Pool">Amazing pool</option>
+          <option value="Arctic">Arctic</option>
+          <option value="Boat">Boat</option>
+          <option value="Room">Room</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <a href="/listings" class="btn btn-outline-dark">Cancel</a>
+        <button type="submit" class="btn add-btn">
+          <i class="fa-solid fa-plus me-1"></i> Publish listing
+        </button>
+      </div>
+    </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<% layout("/layouts/boilerplate") %>
+
+<section class="filter-section" aria-label="Listing categories">
+  <div id="filters">
+    <a class="filter <%= !activeCategory ? 'active-filter' : '' %>" href="/listings">
+      <div><i class="fa-solid fa-fire"></i></div><p>Trending</p>
+    </a>
+    <a class="filter <%= activeCategory === 'City' ? 'active-filter' : '' %>" href="/listings?category=City">
+      <div><i class="fa-solid fa-mountain-city"></i></div><p>Iconic cities</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Mountain' ? 'active-filter' : '' %>" href="/listings?category=Mountain">
+      <div><i class="fa-solid fa-mountain"></i></div><p>Mountains</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Beach' ? 'active-filter' : '' %>" href="/listings?category=Beach">
+      <div><i class="fa-solid fa-person-swimming"></i></div><p>Beaches</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Countryside' ? 'active-filter' : '' %>" href="/listings?category=Countryside">
+      <div><i class="fa-solid fa-seedling"></i></div><p>Farms</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Forest' ? 'active-filter' : '' %>" href="/listings?category=Forest">
+      <div><i class="fa-solid fa-campground"></i></div><p>Camping</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Desert' ? 'active-filter' : '' %>" href="/listings?category=Desert">
+      <div><i class="fa-solid fa-sun"></i></div><p>Desert</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Castle' ? 'active-filter' : '' %>" href="/listings?category=Castle">
+      <div><i class="fa-brands fa-fort-awesome"></i></div><p>Castles</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Pool' ? 'active-filter' : '' %>" href="/listings?category=Pool">
+      <div><i class="fa-solid fa-person-swimming"></i></div><p>Amazing pools</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Arctic' ? 'active-filter' : '' %>" href="/listings?category=Arctic">
+      <div><i class="fa-regular fa-snowflake"></i></div><p>Arctic</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Boat' ? 'active-filter' : '' %>" href="/listings?category=Boat">
+      <div><i class="fa-solid fa-sailboat"></i></div><p>Boats</p>
+    </a>
+    <a class="filter <%= activeCategory === 'Room' ? 'active-filter' : '' %>" href="/listings?category=Room">
+      <div><i class="fa-solid fa-bed"></i></div><p>Rooms</p>
+    </a>
+  </div>
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch mb-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+      <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+    </div>
+  </div>
+</section>
+
+<% if(searchQuery){ %>
+  <div class="search-results-heading">
+    <h1>Stays matching "<%= searchQuery %>"</h1>
+    <a href="/listings">Clear search</a>
+  </div>
+<% } %>
+
+<% if(allListings.length === 0){ %>
+  <div class="empty-state">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <h2>No stays found</h2>
+    <p>Try a different destination or browse all listings.</p>
+    <a class="btn" href="/listings">View all stays</a>
+  </div>
+<% } %>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 g-4 listing-grid">
+  <% for (let listing of allListings) { %>
+    <div class="col">
+      <a href="/listings/<%= listing._id %>" class="listing-link">
+        <article class="card listing-card">
+          <div class="listing-image-wrap">
+            <img src="<%= typeof listing.image === 'string' ? listing.image : (listing.image && listing.image.url ? listing.image.url : '/images/placeholder.svg') %>"
+              class="card-img-top" alt="<%= listing.title %>">
+          </div>
+          <div class="card-body">
+            <p class="card-text">
+              <strong><%= listing.title %></strong>
+              <span class="listing-location"><%= listing.location %><%= listing.country ? `, ${listing.country}` : '' %></span>
+              <span class="listing-price">&#8377; <%= listing.price ? listing.price.toLocaleString("en-IN") : "0" %> <small>night</small>
+                <i class="tax-info">+18% GST</i>
+              </span>
+            </p>
+          </div>
+        </article>
+      </a>
+    </div>
+  <% } %>
+</div>

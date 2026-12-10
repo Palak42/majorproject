@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg sticky-top" aria-label="Primary navigation">
+  <div class="container-fluid navbar-inner">
+    <a class="navbar-brand" href="/listings" aria-label="Wanderlust home">
+      <i class="fa-regular fa-compass" aria-hidden="true"></i>
+      <span>Wanderlust</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarMain" aria-controls="navbarMain"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <div class="navbar-nav main-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+      <form class="navbar-search" role="search" action="/listings" method="GET">
+        <div class="search-field">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input class="form-control" type="search" name="search"
+            value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+            placeholder="Search destinations" aria-label="Search destinations" />
+          <button class="btn search-btn" type="submit">Search</button>
+        </div>
+      </form>
+
+      <div class="navbar-nav account-nav ms-lg-auto">
+        <% if(currUser){ %>
+          <a class="nav-link host-link" href="/listings/new">Add your stay</a>
+          <a class="nav-link logout-link" href="/logout">Log out</a>
+        <% } else { %>
+          <a class="nav-link host-link" href="/listings/new">Add your stay</a>
+          <a class="nav-link" href="/signup">Sign up</a>
+          <a class="nav-link login-link" href="/login">Log in</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
